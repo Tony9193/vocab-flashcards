@@ -1,0 +1,10 @@
+# raw source JSON (large, re-downloadable); keep only the build scripts
+raw/*.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
+
+# workspace private memory
+.workbuddy/
