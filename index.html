@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vocab</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="brand">Vocab</span>
+      <select id="dictSelect" title="选择词库"></select>
+      <select id="filterSelect" title="筛选范围">
+        <option value="all">全部</option>
+        <option value="new">未标记</option>
+        <option value="unknown">未掌握</option>
+        <option value="known">已掌握</option>
+      </select>
+      <label class="chk"><input type="checkbox" id="shuffleChk"> 乱序 <kbd class="kbd-tag">s</kbd></label>
+    </div>
+    <div class="topbar-right">
+      <span id="statText" class="stat"></span>
+      <nav class="tabs">
+        <button id="tabLearn" class="tab active">学习</button>
+        <button id="tabDictate" class="tab">默写</button>
+        <button id="tabList" class="tab">列表</button>
+      </nav>
+      <button id="helpBtn" class="icon-btn" title="快捷键 (?)">?</button>
+      <button id="menuBtn" class="icon-btn" title="数据备份">···</button>
+    </div>
+  </header>
+
+  <div id="menuPanel" class="menu-panel hidden">
+    <button id="exportBtn">导出进度备份</button>
+    <button id="importBtn">导入进度备份</button>
+    <button id="resetBtn">清空当前词库进度</button>
+    <input type="file" id="importFile" accept=".json" class="hidden">
+  </div>
+
+  <main id="mainArea">
+
+    <section id="learnView" class="view">
+      <div class="card">
+        <div class="card-top">
+          <span id="learnPos"></span>
+          <label class="chk small"><input type="checkbox" id="hideDefChk"> 先隐藏释义</label>
+        </div>
+        <div class="word-area">
+          <div id="learnWord" class="word"></div>
+          <div id="learnPhonetic" class="phonetic"></div>
+          <div id="learnDefs" class="defs"></div>
+        </div>
+        <div class="btn-row">
+          <button id="btnUnknown" class="btn">✕ 未掌握 <kbd>1</kbd></button>
+          <button id="btnKnown" class="btn btn-dark">✓ 已掌握 <kbd>2</kbd></button>
+        </div>
+        <div class="nav-row">
+          <button id="btnPrev" class="btn-plain">← 上一个</button>
+          <span id="learnCounter" class="counter"></span>
+          <button id="btnNext" class="btn-plain">下一个 →</button>
+        </div>
+      </div>
+      <p class="hint">← → 切换　1 未掌握　2 已掌握　空格 显示释义　h 隐藏释义　按 <kbd>?</kbd> 看全部快捷键</p>
+    </section>
+
+    <section id="dictateView" class="view hidden">
+      <div class="card">
+        <div class="card-top">
+          <span id="dictateCounter"></span>
+          <span id="dictateScore"></span>
+        </div>
+        <div class="word-area">
+          <div id="dictateDefs" class="defs defs-q"></div>
+          <div id="dictatePhonetic" class="phonetic dim"></div>
+          <div class="input-wrap">
+            <input id="dictateInput" type="text" autocomplete="off" spellcheck="false" placeholder="输入英文，回车提交">
+          </div>
+          <div id="dictateResult" class="result"></div>
+        </div>
+        <div class="btn-row">
+          <button id="btnHint" class="btn-plain">提示首字母</button>
+          <button id="btnSkip" class="btn-plain">跳过</button>
+          <button id="btnSubmit" class="btn btn-dark">提交 ↵</button>
+        </div>
+      </div>
+      <p class="hint">回车 提交（空则提示）　Esc 跳过　Tab 切换模式　答后 ← → 切换词　按 <kbd>?</kbd> 看全部快捷键</p>
+    </section>
+
+    <section id="listView" class="view hidden">
+      <div class="list-head">
+        <input id="searchInput" type="text" placeholder="搜索单词或释义…">
+      </div>
+      <div id="wordList" class="word-list"></div>
+      <div class="list-foot"><button id="loadMoreBtn" class="btn-plain hidden">加载更多</button></div>
+      <p class="hint">/ 聚焦搜索　↑ ↓ 选择　回车/空格 切换标记　Esc 退出搜索</p>
+    </section>
+
+    <section id="emptyView" class="view hidden">
+      <p class="empty-text">当前筛选下没有单词。</p>
+    </section>
+
+  </main>
+</div>
+
+<div id="helpOverlay" class="help-overlay hidden">
+  <div class="help-box">
+    <div class="help-head"><span>键盘快捷键</span><button id="helpClose" class="btn-plain">关闭 Esc</button></div>
+    <div class="help-grid">
+      <div class="help-sec">
+        <h4>全局</h4>
+        <dl>
+          <dt><kbd>Tab</kbd> / <kbd>⇧Tab</kbd></dt><dd>切换 学习 / 默写 / 列表</dd>
+          <dt><kbd>[</kbd> <kbd>]</kbd></dt><dd>上 / 下一个词库</dd>
+          <dt><kbd>f</kbd></dt><dd>切换筛选范围</dd>
+          <dt><kbd>s</kbd></dt><dd>乱序开关</dd>
+          <dt><kbd>?</kbd></dt><dd>显示 / 隐藏本帮助</dd>
+        </dl>
+      </div>
+      <div class="help-sec">
+        <h4>学习模式</h4>
+        <dl>
+          <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>上 / 下一个词</dd>
+          <dt><kbd>1</kbd> / <kbd>2</kbd></dt><dd>标记 未掌握 / 已掌握</dd>
+          <dt><kbd>空格</kbd></dt><dd>显示被隐藏的释义</dd>
+          <dt><kbd>h</kbd></dt><dd>切换「先隐藏释义」</dd>
+        </dl>
+      </div>
+      <div class="help-sec">
+        <h4>默写模式（光标在输入框）</h4>
+        <dl>
+          <dt><kbd>回车</kbd></dt><dd>提交；空输入则提示首字母</dd>
+          <dt><kbd>Esc</kbd></dt><dd>跳过当前词</dd>
+          <dt><kbd>Tab</kbd></dt><dd>切换到下一模式</dd>
+          <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>答题后切换上 / 下一词</dd>
+        </dl>
+      </div>
+      <div class="help-sec">
+        <h4>列表模式</h4>
+        <dl>
+          <dt><kbd>/</kbd></dt><dd>聚焦搜索框</dd>
+          <dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>选择单词</dd>
+          <dt><kbd>回车</kbd> / <kbd>空格</kbd></dt><dd>切换该词标记</dd>
+          <dt><kbd>Esc</kbd></dt><dd>退出 / 清空搜索</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/dict-core.js"></script>
+<script src="js/dict-full.js"></script>
+<script src="js/dict-listening.js"></script>
+<script src="js/dict-toefl.js"></script>
+<script src="js/dict-gre.js"></script>
+<script src="js/dict-gmat.js"></script>
+<script src="js/dict-sat.js"></script>
+<script src="js/dict-cet4.js"></script>
+<script src="js/dict-cet6.js"></script>
+<script src="js/dict-kaoyan.js"></script>
+<script src="js/dict-level4.js"></script>
+<script src="js/dict-gaokao.js"></script>
+<script src="js/dict-bec.js"></script>
+<script src="js/dict-it.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
