@@ -4,7 +4,7 @@
 
 界面刻意做成**极简黑白、无发音、无花哨装饰**，低调素净，适合在工作环境中打开而不引人注意。所有操作都能**用键盘完成**，鼠标完全可选，尽量不打断思维流。
 
-![style: minimal black & white](https://img.shields.io/badge/style-minimal%20B%26W-111) ![deps: none](https://img.shields.io/badge/deps-none-111) ![backend: none](https://img.shields.io/badge/backend-none-111) ![license: MIT](https://img.shields.io/badge/license-MIT-111)
+![style: minimal black & white](https://img.shields.io/badge/style-minimal%20B%26W-111) ![deps: none](https://img.shields.io/badge/deps-none-111) ![backend: none](https://img.shields.io/badge/backend-none-111) ![license: MITNC-1.0](https://img.shields.io/badge/license-MITNC--1.0-111)
 
 ---
 
@@ -120,4 +120,4 @@ window.DICT_REGISTRY['cet4'] = {
 
 - 词库数据整理自开源项目 [qwerty-learner](https://github.com/RealKai42/qwerty-learner)，感谢其社区维护的词表。
 - 本项目界面与逻辑为独立实现（vanilla JS，无框架、无构建）。
-- 代码以 **MIT** 许可开源；词库版权归原作者/词表来源所有，仅供学习使用。
+- 代码以 **[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)**（`LicenseRef-MITNC-1.0`）许可提供；词库版权归原作者/词表来源所有，仅供学习使用。
